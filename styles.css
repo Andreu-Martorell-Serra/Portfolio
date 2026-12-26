@@ -524,16 +524,16 @@ h2 {
 
 .project-actions {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   margin-top: 14px;
 }
 
-.project-live-link {
+.project-card .project-live-link {
   display: inline-flex;
   min-height: 32px;
   align-items: center;
   gap: 6px;
-  padding: 0 11px;
+  padding: 0 12px;
   border: 1px solid var(--accent);
   border-radius: 5px;
   background: var(--accent);
@@ -543,7 +543,7 @@ h2 {
   transition: background-color .15s ease, color .15s ease;
 }
 
-.project-live-link:hover {
+.project-card .project-live-link:hover {
   background: transparent;
   color: var(--accent);
 }
