@@ -26,7 +26,9 @@ html[data-theme="light"] {
   --accent-text: #fff;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -456,6 +458,7 @@ h2 {
 }
 
 .project-card {
+  position: relative;
   min-width: 0;
   padding: 22px;
   border: 1px solid var(--line);
@@ -471,6 +474,12 @@ h2 {
 
 .project-card[hidden] {
   display: none;
+}
+
+.project-repo-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
 .project-content h3 {
@@ -511,6 +520,32 @@ h2 {
 .project-tags li {
   padding: 2px 7px;
   font-size: 10px;
+}
+
+.project-actions {
+  position: relative;
+  z-index: 1;
+  margin-top: 14px;
+}
+
+.project-live-link {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 11px;
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background-color .15s ease, color .15s ease;
+}
+
+.project-live-link:hover {
+  background: transparent;
+  color: var(--accent);
 }
 
 .filter-status {
